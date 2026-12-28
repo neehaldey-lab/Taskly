@@ -1,0 +1,130 @@
+$taskly-brand: #4F46E5;
+$taskly-brand-hover: #4338CA;
+$taskly-brand-active: #3730A3;
+$taskly-bg: #F4F5FA;
+$taskly-radius: 14px;
+$taskly-subtext: #6c757D;
+
+:root{
+    --taskly-brand: #{$taskly-brand};
+    --taskly-bg: #{$taskly-bg};
+    --taskly-radius: #{$taskly-radius};
+}
+
+body{
+    background-color: var(--taskly-bg);
+    color: #1f2937;
+}
+
+.stat-card{
+    background-color: #ffffff;
+    border: 0;
+    border-radius: $taskly-radius;
+    box-shadow: 0 1px 3px rgba(0, 0, 0, 0.04);
+    padding: 1.5rem 1rem;
+
+    .stat-number{
+        font-size: 2.25rem;
+        font-weight: 700;
+        color: $taskly-brand;
+        line-height: 1.1;
+    }
+
+    .stat-label{
+        font-size: 0.9rem;
+        color: #595C5F;
+        margin-top: 0.25rem;
+    }
+}
+
+.board-col-header{
+    .col-title{
+        font-size: 1.125rem;
+        font-weight: 600px;
+        color: #212529;
+        margin: 0;
+    }
+
+    .count-pill{
+        width: 1.5rem;
+        aspect-ratio: 1/1;
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 0.75rem;
+        font-weight: 600;
+        border-radius: 50%;
+        color: #ffffff;
+
+        &.bg-taskly-brand{
+            background-color: $taskly-brand;
+        }
+    }
+}
+
+.task-card{
+    background-color: #ffffff;
+    border: 0;
+    border-radius: $taskly-radius;
+    box-shadow: 0 1px 3px rgba(0, 0, 0, 0.05);
+
+    .card-body{
+        padding: 1.15rem 1.25rem;
+    }
+
+    .card-title{
+    font-size: 0.975rem;
+    font-weight: 600;
+    color: #1f2937;
+    margin-bottom: 0.35rem;
+    }
+
+    .task-desc{
+        font-size: 0.85rem;
+        color: $taskly-subtext;
+        margin-bottom: 0;
+    }
+
+    .badge{
+        font-size: 0.7rem;
+        font-weight: 600;
+        padding: 0.3rem 0.55rem;
+        border-radius: 6px;
+    }
+
+    .card-footer{
+        background-color: #ffffff;
+        border-top: 1px solid #eef0f4;
+        padding: 0.75rem 1.25rem;
+        font-size: 0.8rem;
+        color: $taskly-subtext;
+    }
+
+    .btn-delete{
+        font-size: 0.78rem;
+        padding: 0.25rem 0.65rem;
+        border-radius: 6px;
+    }
+
+    &.task-done{
+        .card-title{
+            text-decoration: line-through;
+            color: #6b7280;
+        }
+
+        .task-desc, .card-footer{
+            color: #9ca3af;
+        }
+
+        .badge, .btn-delete{
+            opacity: 0.75;
+        }
+    }
+}
+
+
+#newTask{
+    background-color: $taskly-brand;
+    border: none;
+}
+

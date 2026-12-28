@@ -1,0 +1,104 @@
+:root {
+  --taskly-brand: #4F46E5;
+  --taskly-bg: #F4F5FA;
+  --taskly-radius: 14px;
+}
+
+body {
+  background-color: var(--taskly-bg);
+  color: #1f2937;
+}
+
+.stat-card {
+  background-color: #ffffff;
+  border: 0;
+  border-radius: 14px;
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.04);
+  padding: 1.5rem 1rem;
+}
+.stat-card .stat-number {
+  font-size: 2.25rem;
+  font-weight: 700;
+  color: #4F46E5;
+  line-height: 1.1;
+}
+.stat-card .stat-label {
+  font-size: 0.9rem;
+  color: #595C5F;
+  margin-top: 0.25rem;
+}
+
+.board-col-header .col-title {
+  font-size: 1.125rem;
+  font-weight: 600px;
+  color: #212529;
+  margin: 0;
+}
+.board-col-header .count-pill {
+  width: 1.5rem;
+  aspect-ratio: 1/1;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 0.75rem;
+  font-weight: 600;
+  border-radius: 50%;
+  color: #ffffff;
+}
+.board-col-header .count-pill.bg-taskly-brand {
+  background-color: #4F46E5;
+}
+
+.task-card {
+  background-color: #ffffff;
+  border: 0;
+  border-radius: 14px;
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.05);
+}
+.task-card .card-body {
+  padding: 1.15rem 1.25rem;
+}
+.task-card .card-title {
+  font-size: 0.975rem;
+  font-weight: 600;
+  color: #1f2937;
+  margin-bottom: 0.35rem;
+}
+.task-card .task-desc {
+  font-size: 0.85rem;
+  color: #6c757D;
+  margin-bottom: 0;
+}
+.task-card .badge {
+  font-size: 0.7rem;
+  font-weight: 600;
+  padding: 0.3rem 0.55rem;
+  border-radius: 6px;
+}
+.task-card .card-footer {
+  background-color: #ffffff;
+  border-top: 1px solid #eef0f4;
+  padding: 0.75rem 1.25rem;
+  font-size: 0.8rem;
+  color: #6c757D;
+}
+.task-card .btn-delete {
+  font-size: 0.78rem;
+  padding: 0.25rem 0.65rem;
+  border-radius: 6px;
+}
+.task-card.task-done .card-title {
+  text-decoration: line-through;
+  color: #6b7280;
+}
+.task-card.task-done .task-desc, .task-card.task-done .card-footer {
+  color: #9ca3af;
+}
+.task-card.task-done .badge, .task-card.task-done .btn-delete {
+  opacity: 0.75;
+}
+
+#newTask {
+  background-color: #4F46E5;
+  border: none;
+}/*# sourceMappingURL=main.css.map */
