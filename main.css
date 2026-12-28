@@ -30,7 +30,7 @@ body {
 
 .board-col-header .col-title {
   font-size: 1.125rem;
-  font-weight: 600px;
+  font-weight: 600;
   color: #212529;
   margin: 0;
 }
@@ -63,6 +63,7 @@ body {
   font-weight: 600;
   color: #1f2937;
   margin-bottom: 0.35rem;
+  cursor: pointer;
 }
 .task-card .task-desc {
   font-size: 0.85rem;
@@ -98,7 +99,13 @@ body {
   opacity: 0.75;
 }
 
-#newTask {
+.btn-taskly {
   background-color: #4F46E5;
   border: none;
+}
+.btn-taskly:hover {
+  background-color: #4338CA;
+}
+.btn-taskly:active {
+  background-color: #3730A3;
 }/*# sourceMappingURL=main.css.map */
