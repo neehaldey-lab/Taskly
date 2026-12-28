@@ -1,3 +1,125 @@
+const storage_key = "taskly_tasks";
+const listKeys = ["todo", "inprogress", "done"];
+
+const tasks =[
+    {
+        id:"1",
+        title:"Write the homepage copy",
+        notes:"Draft the hero text and three feature blurbs",
+        priority:"High",
+        bagdeClass:"badge theme-danger",
+        dueDate:"Due Dec 22",
+        list:"todo"
+    },
+    {
+        id:"2",
+        title:"Pick a colour palette",
+        notes:"Choose 1 brand colour and 2 neutrals",
+        priority:"Medium",
+        bagdeClass:"badge theme-warning",
+        dueDate:"Due Dec 23",
+        list:"todo"
+    },
+    {
+        id:"3",
+        title:"Collect logo files",
+        notes:"Ask the client for SVG and PNG versions",
+        priority:"Low",
+        bagdeClass:"badge theme-success",
+        dueDate:"Due Dec 26",
+        list:"todo"
+    },
+    {
+        id:"4",
+        title:"Build the navbar",
+        notes:"Brand, three links and a button",
+        priority:"High",
+        bagdeClass:"badge theme-danger",
+        dueDate:"Due Dec 20",
+        list:"inprogress" 
+    },
+    {
+        id:"5",
+        title:"Design the pricing cards",
+        notes:"Brand, three links and a button",
+        priority:"Medium",
+        bagdeClass:"badge theme-warning",
+        dueDate:"Due Dec 21",
+        list:"inprogress"
+    },
+    {
+        id:"6",
+        title:"Setup the project folder",
+        notes:"index.html, css and assets",
+        priority:"Low",
+        bagdeClass:"badge theme-success",
+        dueDate:"Due Dec 17",
+        list:"done"
+    },
+    {
+        id:"7",
+        title:"Add Bootstrap from the CDN",
+        notes:"Three plans side by side",
+        priority:"Low",
+        bagdeClass:"badge theme-success",
+        dueDate:"Due Dec 17",
+        list:"done"
+    },
+    {
+        id:"8",
+        title:"Sketch the page on paper",
+        notes:"Three plans side by side",
+        priority:"Medium",
+        bagdeClass:"badge theme-warning",
+        dueDate:"Due Dec 18",
+        list:"done"
+    }
+];
+
+localStorage.setItem(storage_key, JSON.stringify(tasks));
+
+
+
+
+function renderTasks() {
+  const savedTasks = JSON.parse(localStorage.getItem(storage_key));
+
+  listKeys.forEach((listKey) => {
+    const container = document.getElementById(listKey);
+    const filteredTasks = savedTasks.filter((task) => task.list === listKey);
+
+    const doneClass = listKey === "done" ? "task-done" : "";
+
+    container.innerHTML = filteredTasks
+      .map(
+        (task) => `
+        <article class="card task-card ${doneClass}" data-id="${task.id}">
+          <div class="card-body">
+            <div class="d-flex justify-content-between align-items-start gap-2">
+              <h3 class="card-title">${task.title}</h3>
+              <span class="${task.bagdeClass}">${task.priority}</span>
+            </div>
+            <p class="task-desc">${task.notes}</p>
+          </div>
+          <div class="card-footer d-flex justify-content-between align-items-center">
+            <span>${task.dueDate}</span>
+            <button type="button" class="btn btn-outline theme-danger btn-delete" data-id="${task.id}" data-bs-toggle="dialog" data-bs-target="#deleteConfirmDialog">
+              Delete
+            </button>
+          </div>
+        </article>
+      `
+      )
+      .join("");
+  });
+}
+
+renderTasks();
+
+
+
+
+
 document.addEventListener('DOMContentLoaded', () => {
   const subtitle = document.getElementById('totalTasksText');
   
@@ -55,3 +177,14 @@ document.addEventListener('DOMContentLoaded', () => {
 
   updateCounts();
 });
+
+
+
+
+function deleteTaskById(taskId) {
+  const savedTasks = JSON.parse(localStorage.getItem(storage_key)) || [];
+  const updatedTasks = savedTasks.filter((task) => task.id !== String(taskId));
+
+  localStorage.setItem(storage_key, JSON.stringify(updatedTasks));
+  renderTasks();
+}

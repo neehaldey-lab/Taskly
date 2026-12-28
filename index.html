@@ -121,57 +121,8 @@
                     <h2 class="col-title">To do</h2>
                     <span class="count-pill bg-secondary text-white" id="countToDo">3</span>
                 </div>
-                <div class="d-flex flex-column gap-3" data-list="todo">
-                    <article class="card task-card">
-                        <div class="card-body">
-                            <div class="d-flex justify-content-between align-items-start gap-2">
-                                <h3 class="card-title">Write the homepage copy</h3>
-                                <span class="badge theme-danger">High</span>
-                            </div>
-                            <p class="task-desc">Draft the hero text and three feature blurbs</p>
-                        </div>
-                        <div class="card-footer d-flex justify-content-between align-items-center">
-                            <span>Due Dec 22</span>
-                            <button type="button" class="btn btn-outline theme-danger btn-delete" data-bs-toggle="dialog" data-bs-target="#deleteConfirmDialog">
-                                Delete
-                            </button>
-                            
-                        </div>
-                    </article>
-
-                    <article class="card task-card">
-                        <div class="card-body">
-                            <div class="d-flex justify-content-between align-items-start gap-2">
-                                <h3 class="card-title">Pick a colour palette</h3>
-                                <span class="badge theme-warning">Medium</span>
-                            </div>
-                            <p class="task-desc">Choose 1 brand colour and 2 neutrals</p>
-                        </div>
-                        <div class="card-footer d-flex justify-content-between align-items-center">
-                            <span>Due Dec 23</span>
-                            <button type="button" class="btn btn-outline theme-danger btn-delete" data-bs-toggle="dialog" data-bs-target="#deleteConfirmDialog">
-                                Delete
-                            </button>
-                           
-                        </div>
-                    </article>
-
-                    <article class="card task-card">
-                        <div class="card-body">
-                            <div class="d-flex justify-content-between align-items-start gap-2">
-                                <h3 class="card-title">Collect logo files</h3>
-                                <span class="badge theme-success">Low</span>
-                            </div>
-                            <p class="task-desc">Ask the client for SVG and PNG versions</p>
-                        </div>
-                        <div class="card-footer d-flex justify-content-between align-items-center">
-                            <span>Due Dec 26</span>
-                            <button type="button" class="btn btn-outline theme-danger btn-delete" data-bs-toggle="dialog" data-bs-target="#deleteConfirmDialog">
-                                Delete
-                            </button>
-                            
-                        </div>
-                    </article>
+                <div class="d-flex flex-column gap-3" data-list="todo" id="todo">
+                    
                 </div>
             </div>
 
@@ -181,40 +132,8 @@
                     <h2 class="col-title">In progress</h2>
                     <span class="count-pill bg-taskly-brand" id="countInProgress">2</span>
                 </div>
-                <div class="d-flex flex-column gap-3" data-list="inprogress">
-                    <article class="card task-card">
-                        <div class="card-body">
-                            <div class="d-flex justify-content-between align-items-start gap-2">
-                                <h3 class="card-title">Build the navbar</h3>
-                                <span class="badge theme-danger">High</span>
-                            </div>
-                            <p class="task-desc">Brand, three links and a button</p>
-                        </div>
-                        <div class="card-footer d-flex justify-content-between align-items-center">
-                            <span>Due Dec 20</span>
-                            <button type="button" class="btn btn-outline theme-danger btn-delete" data-bs-toggle="dialog" data-bs-target="#deleteConfirmDialog">
-                                Delete
-                            </button>
-                            
-                        </div>
-                    </article>
-
-                    <article class="card task-card">
-                        <div class="card-body">
-                            <div class="d-flex justify-content-between align-items-start gap-2">
-                                <h3 class="card-title">Design the pricing cards</h3>
-                                <span class="badge theme-warning">Medium</span>
-                            </div>
-                            <p class="task-desc">Three plans side by side</p>
-                        </div>
-                        <div class="card-footer d-flex justify-content-between align-items-center">
-                            <span>Due Dec 21</span>
-                            <button type="button" class="btn btn-outline theme-danger btn-delete" data-bs-toggle="dialog" data-bs-target="#deleteConfirmDialog">
-                                Delete
-                            </button>
-                            
-                        </div>
-                    </article>  
+                <div class="d-flex flex-column gap-3" data-list="inprogress" id="inprogress">
+                   
                 </div>
             </div>
 
@@ -223,56 +142,8 @@
                     <h2 class="col-title">Done</h2>
                     <span class="count-pill bg-success" id="countDone">3</span>
                 </div>
-                <div class="d-flex flex-column gap-3" data-list="done">
-                    <article class="card task-card task-done">
-                        <div class="card-body">
-                            <div class="d-flex justify-content-between align-items-start gap-2">
-                                <h3 class="card-title">Setup the project folder</h3>
-                                <span class="badge theme-success">Low</span>
-                            </div>
-                            <p class="task-desc">index.html, css and assets</p>
-                        </div>
-                        <div class="card-footer d-flex justify-content-between align-items-center">
-                            <span>Due Dec 17</span>
-                            <button type="button" class="btn btn-outline theme-danger btn-delete" data-bs-toggle="dialog" data-bs-target="#deleteConfirmDialog">
-                                Delete
-                            </button>
-                            
-                        </div>
-                    </article>
-
-                    <article class="card task-card task-done">
-                        <div class="card-body">
-                            <div class="d-flex justify-content-between align-items-start gap-2">
-                                <h3 class="card-title">Add Bootstrap from the CDN</h3>
-                                <span class="badge theme-warning">Low</span>
-                            </div>
-                            <p class="task-desc">Three plans side by side</p>
-                        </div>
-                        <div class="card-footer d-flex justify-content-between align-items-center">
-                            <span>Due Dec 17</span>
-                            <button type="button" class="btn btn-outline theme-danger btn-delete" data-bs-toggle="dialog" data-bs-target="#deleteConfirmDialog">
-                                Delete
-                            </button>
-                            
-                        </div>
-                    </article>  
-
-                    <article class="card task-card task-done">
-                        <div class="card-body">
-                            <div class="d-flex justify-content-between align-items-start gap-2">
-                                <h3 class="card-title">Sketch the page on paper</h3>
-                                <span class="badge theme-warning">Medium</span>
-                            </div>
-                            <p class="task-desc">One wireframe for desktop</p>
-                        </div>
-                        <div class="card-footer d-flex justify-content-between align-items-center">
-                            <span>Due Dec 18</span>
-                            <button type="button" class="btn btn-outline theme-danger btn-delete" data-bs-toggle="dialog" data-bs-target="#deleteConfirmDialog">
-                                Delete
-                            </button>
-                        </div>
-                    </article>
+                <div class="d-flex flex-column gap-3" data-list="done" id="done">
+                    
                 </div>
             </div>
         </section>
