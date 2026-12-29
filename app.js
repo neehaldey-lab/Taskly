@@ -212,6 +212,75 @@ updateCounts();
 
 
 
+const newTaskDialog = document.getElementById('New');
+const newTaskForm = newTaskDialog.querySelector('form');
+const addTaskBtn = document.getElementById('addTaskBtn');
+const priorityGroup = document.getElementById('priorityGroup');
+
+
+let selectedPriority = 'Low';
+
+if (priorityGroup) {
+  priorityGroup.addEventListener('click', (event) => {
+    const btn = event.target.closest('button');
+    if (!btn) return;
+
+    
+    priorityGroup.querySelectorAll('button').forEach((b) => b.classList.remove('active'));
+    btn.classList.add('active');
+    selectedPriority = btn.dataset.priority;
+  });
+}
+
+
+function formatDueDate(dateString) {
+  if (!dateString) return 'No due date';
+  const date = new Date(`${dateString}`);
+  const options = {
+    month: "short",
+    day: "numeric",
+    };
+  const formatted = date.toLocaleDateString('en-US', options);
+  return `Due ${formatted}`;
+}
+
+
+if (addTaskBtn) {
+  addTaskBtn.addEventListener('click', () => {
+    const titleInput = document.getElementById('taskTitle');
+    const notesInput = document.getElementById('taskNotes');
+    const listInput = document.getElementById('taskList');
+    const dueDateInput = document.getElementById('taskDuedate');
+
+    
+    const badges = {
+      Low: 'badge theme-success',
+      Medium: 'badge theme-warning',
+      High: 'badge theme-danger'
+    };
+
+    const newTask = {
+      id: Date.now().toString(), 
+      title: titleInput.value,
+      notes: notesInput.value,
+      priority: selectedPriority,
+      bagdeClass: badges[selectedPriority],
+      dueDate: formatDueDate(dueDateInput.value),
+      list: listInput.value
+    };
+
+ 
+    const savedTasks = JSON.parse(localStorage.getItem(storage_key)) || [];
+    savedTasks.push(newTask);
+    localStorage.setItem(storage_key, JSON.stringify(savedTasks));
+
+    renderTasks();
+    updateCounts();
+
+    
+
+  });
+}
 
 
 

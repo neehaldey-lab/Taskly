@@ -59,7 +59,7 @@
                                            <select class="form-control" id="taskList">
                                             <option value="todo" selected>To do</option>
                                             <option value="inprogress">In progress</option>
-                                            <option value="completed">Completed</option>
+                                            <option value="done">Completed</option>
                                            </select> 
                                         </div>
                                         <div class="col">
@@ -69,21 +69,21 @@
                                 </div>
                                 <div class="mb-3">
                                     <label class="form-label small fw-medium d-block">Priority</label>
-                                    <div class="input-group mb-3">
-                                        <button class="btn-outline theme-success input-group-btn" type="button">Low</button>
-                                        <button class="btn-outline theme-warning input-group-btn" type="button">Medium</button>
-                                        <button class="btn-outline theme-danger input-group-btn" type="button">High</button>
+                                    <div class="input-group mb-3" id="priorityGroup">
+                                        <button class="btn-outline theme-success input-group-btn " type="button" data-priority="Low">Low</button>
+                                        <button class="btn-outline theme-warning input-group-btn" type="button" data-priority="Medium">Medium</button>
+                                        <button class="btn-outline theme-danger input-group-btn" type="button" data-priority="High">High</button>
                                     </div>
                                 </div>
                                 <div class="form-field">
                                     <input type="checkbox" id="checkLabel" class="check" />
-                                    <label for="checkLabel">Reming me the day before</label>
+                                    <label for="checkLabel">Remind me the day before</label>
                                 </div>
                             </form>
                         </div>
                         <div class="dialog-footer">
                             <button type="button" class="btn-solid theme-secondary" data-bs-dismiss="dialog">Cancel</button>
-                            <button type="button" class="btn-solid theme-primary btn-taskly" id="addTaskBtn">Add task</button>
+                            <button type="button" class="btn-solid theme-primary btn-taskly" id="addTaskBtn" data-bs-dismiss="dialog">Add task</button>
                         </div>
                     </dialog>
                 </div>
