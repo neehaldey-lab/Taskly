@@ -100,6 +100,15 @@ let idToDelete = null;
 let editingTaskId = null; 
 let selectedPriority = 'Low';
 
+const dateInput = document.getElementById('taskDuedate');
+  const today = new Date();
+  
+  
+  const year = today.getFullYear();
+  const month = String(today.getMonth() + 1).padStart(2, '0');
+  const day = String(today.getDate()).padStart(2, '0');
+  
+  dateInput.min = `${year}-${month}-${day}`;
 
 function parseDueDateForInput(dueDateText) {
   if (!dueDateText || dueDateText === 'No due date') return '';
