@@ -76,9 +76,31 @@ const tasks =[
     }
 ];
 
-localStorage.setItem(storage_key, JSON.stringify(tasks));
+if (localStorage.getItem(storage_key) === null) {
+  localStorage.setItem(storage_key, JSON.stringify(tasks));
+}
 
+function createCard(task, isDone = false) {
+  const doneClass = isDone ? "task-done" : "";
 
+  return `
+    <article class="card task-card ${doneClass}" data-id="${task.id}">
+      <div class="card-body">
+        <div class="d-flex justify-content-between align-items-start gap-2">
+          <h3 class="card-title">${task.title}</h3>
+          <span class="${task.bagdeClass}">${task.priority}</span>
+        </div>
+        <p class="task-desc">${task.notes}</p>
+      </div>
+      <div class="card-footer d-flex justify-content-between align-items-center">
+        <span>${task.dueDate}</span>
+        <button type="button" class="btn btn-outline theme-danger btn-delete" data-id="${task.id}" data-bs-toggle="dialog" data-bs-target="#deleteConfirmDialog">
+          Delete
+        </button>
+      </div>
+    </article>
+  `;
+}
 
 
 function renderTasks() {
@@ -88,27 +110,12 @@ function renderTasks() {
     const container = document.getElementById(listKey);
     const filteredTasks = savedTasks.filter((task) => task.list === listKey);
 
-    const doneClass = listKey === "done" ? "task-done" : "";
+    const isDone = listKey === "done";
+
 
     container.innerHTML = filteredTasks
       .map(
-        (task) => `
-        <article class="card task-card ${doneClass}" data-id="${task.id}">
-          <div class="card-body">
-            <div class="d-flex justify-content-between align-items-start gap-2">
-              <h3 class="card-title">${task.title}</h3>
-              <span class="${task.bagdeClass}">${task.priority}</span>
-            </div>
-            <p class="task-desc">${task.notes}</p>
-          </div>
-          <div class="card-footer d-flex justify-content-between align-items-center">
-            <span>${task.dueDate}</span>
-            <button type="button" class="btn btn-outline theme-danger btn-delete" data-id="${task.id}" data-bs-toggle="dialog" data-bs-target="#deleteConfirmDialog">
-              Delete
-            </button>
-          </div>
-        </article>
-      `
+        (task) => createCard(task, isDone)
       )
       .join("");
   });
@@ -120,71 +127,91 @@ renderTasks();
 
 
 
-document.addEventListener('DOMContentLoaded', () => {
-  const subtitle = document.getElementById('totalTasksText');
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+const subtitle = document.getElementById('totalTasksText');
   
-  const statNumbers = {
-    todo: document.getElementById('statToDo'),
-    inprogress: document.getElementById('statInProgress'),
-    done: document.getElementById('statDone')
-  };
-  
-  const countPills = {
-    todo: document.getElementById('countToDo'),
-    inprogress: document.getElementById('countInProgress'),
-    done: document.getElementById('countDone')
-  };
-  
-  const columns = {
-    todo: document.querySelector('[data-list="todo"]'),
-    inprogress: document.querySelector('[data-list="inprogress"]'),
-    done: document.querySelector('[data-list="done"]')
-  };
+const statNumbers = {
+  todo: document.getElementById('statToDo'),
+  inprogress: document.getElementById('statInProgress'),
+  done: document.getElementById('statDone')
+};
 
-  function updateCounts() {
-    let total = 0;
+const countPills = {
+  todo: document.getElementById('countToDo'),
+  inprogress: document.getElementById('countInProgress'),
+  done: document.getElementById('countDone')
+};
 
-    Object.entries(columns).forEach(([key, col]) => {
-      const count = col.querySelectorAll('.task-card').length;
-      total += count;
+const columns = {
+  todo: document.querySelector('[data-list="todo"]'),
+  inprogress: document.querySelector('[data-list="inprogress"]'),
+  done: document.querySelector('[data-list="done"]')
+};
 
-      if (statNumbers[key]) {
-        statNumbers[key].textContent = count;
-      }
-      if (countPills[key]) {
-        countPills[key].textContent = count;
-      }
-    });
-
-    if (subtitle) {
-      subtitle.textContent = `${total} ${total === 1 ? 'task' : 'tasks'} across 3 lists`;
+function updateCounts() {
+  let total = 0;
+  Object.entries(columns).forEach(([key, col]) => {
+    const count = col.querySelectorAll('.task-card').length;
+    total += count;
+    if (statNumbers[key]) {
+      statNumbers[key].textContent = count;
     }
+    if (countPills[key]) {
+      countPills[key].textContent = count;
+    }
+  });
+  if (subtitle) {
+    subtitle.textContent = `${total} ${total === 1 ? 'task' : 'tasks'} across 3 lists`;
   }
+}
 
-  const mainEl = document.querySelector('main');
-  if (mainEl) {
-    mainEl.addEventListener('click', (event) => {
-      const deleteBtn = event.target.closest('.btn-delete');
-      if (!deleteBtn) return;
+const mainEl = document.querySelector('main');
+const confirmModal = document.querySelector('#deleteConfirmDialog'); 
+const confirmDeleteBtn = document.querySelector('#confirmDeleteBtn'); 
+let cardToDelete = null;
+let idToDelete = null;
 
-      const card = deleteBtn.closest('.task-card');
-      if (card) {
-        card.remove();
-        updateCounts();
-      }
-    });
-  }
+mainEl.addEventListener('click', (event) => {
+  const deleteBtn = event.target.closest('.btn-delete');
+  if (!deleteBtn) return;
 
-  updateCounts();
+  cardToDelete = deleteBtn.closest('.task-card');
+  idToDelete = deleteBtn.getAttribute('data-id'); 
+  console.log(idToDelete)
 });
 
+confirmDeleteBtn.addEventListener('click', () => {
+  if (cardToDelete && idToDelete) {
+    const savedTasks = JSON.parse(localStorage.getItem(storage_key)) || [];
+    const updatedTasks = savedTasks.filter((task) => task.id !== idToDelete);
+    localStorage.setItem(storage_key, JSON.stringify(updatedTasks));
+    
+    cardToDelete.remove();
+    updateCounts();
+    cardToDelete = null;
+    idToDelete = null;
+  }
+});
+
+updateCounts();
 
 
 
-function deleteTaskById(taskId) {
-  const savedTasks = JSON.parse(localStorage.getItem(storage_key)) || [];
-  const updatedTasks = savedTasks.filter((task) => task.id !== String(taskId));
 
-  localStorage.setItem(storage_key, JSON.stringify(updatedTasks));
-  renderTasks();
-}
+
+
