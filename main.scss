@@ -107,6 +107,12 @@ body{
         border-radius: 6px;
     }
 
+    .btn-edit{
+        font-size: 0.78rem;
+        padding: 0.25rem 0.65rem;
+        border-radius: 6px;
+    }
+
     &.task-done{
         .card-title{
             text-decoration: line-through;

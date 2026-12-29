@@ -88,6 +88,11 @@ body {
   padding: 0.25rem 0.65rem;
   border-radius: 6px;
 }
+.task-card .btn-edit {
+  font-size: 0.78rem;
+  padding: 0.25rem 0.65rem;
+  border-radius: 6px;
+}
 .task-card.task-done .card-title {
   text-decoration: line-through;
   color: #6b7280;
