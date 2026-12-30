@@ -16,31 +16,83 @@ if (localStorage.getItem(storage_key) === null) {
   localStorage.setItem(storage_key, JSON.stringify(tasks));
 }
 
-function createCard(task, isDone = false) {
-  const doneClass = isDone ? "task-done" : "";
-  return `
-    <article class="card task-card ${doneClass}" data-id="${task.id}">
-      <div class="card-body">
-        <div class="d-flex justify-content-between align-items-start gap-2">
-          <h3 class="card-title">${task.title}</h3>
-          <span class="${task.bagdeClass}">${task.priority}</span>
-        </div>
-        <p class="task-desc">${task.notes}</p>
-      </div>
-      <div class="card-footer d-flex justify-content-between align-items-center">
-        <span>${task.dueDate}</span>
-        <div class="d-flex gap-2">
-          <button type="button" class="btn btn-outline theme-primary btn-edit" data-id="${task.id}" data-bs-toggle="dialog" data-bs-target="#New">
-            Edit
-          </button>
-          <button type="button" class="btn btn-outline theme-danger btn-delete" data-id="${task.id}" data-bs-toggle="dialog" data-bs-target="#deleteConfirmDialog">
-            Delete
-          </button>
-        </div>
-      </div>
-    </article>
-  `;
+
+
+
+
+function createCard(task, isDone=false){
+  const article = document.createElement("article");
+  article.className = isDone? "card task-card task-done": "card task-card";
+  article.dataset.id = task.id;
+
+  const cardBody = document.createElement("div");
+  cardBody.className = "card-body";
+  
+  const top = document.createElement("div");
+  top.className = "d-flex justify-content-between align-items-start gap-2";
+
+  const title = document.createElement("h3");
+  title.className = "card-title";
+  title.textContent = task.title;
+
+  const badge = document.createElement("span");
+  badge.className = task.bagdeClass;
+  badge.textContent = task.priority;
+
+
+  top.appendChild(title);
+  top.appendChild(badge);
+
+  const desc = document.createElement("p");
+  desc.className = task.desc;
+  desc.textContent = task.notes;
+
+  cardBody.appendChild(top);
+  cardBody.appendChild(desc);
+
+  const footer = document.createElement("div");
+  footer.className = "card-footer d-flex justify-content-between align-items-center";
+
+  const dueDate = document.createElement("span");
+  dueDate.textContent = task.dueDate;
+
+  const action = document.createElement("div");
+  action.className = "d-flex gap-2";
+
+  const editBtn = document.createElement("button");
+  editBtn.type = "button";
+  editBtn.className = "btn btn-outline theme-primary btn-edit";
+  editBtn.dataset.id = task.id;
+  editBtn.setAttribute("data-bs-toggle", "dialog");
+  editBtn.setAttribute("data-bs-target", "#New");
+  editBtn.textContent = "Edit";
+
+  const deleteBtn = document.createElement("button");
+  deleteBtn.type = "button";
+  deleteBtn.className = "btn btn-outline theme-danger btn-delete";
+  deleteBtn.dataset.id = task.id;
+  deleteBtn.setAttribute("data-bs-toggle", "dialog");
+  deleteBtn.setAttribute("data-bs-target", "#deleteConfirmDialog");
+  deleteBtn.textContent = "Delete";
+
+
+  action.appendChild(editBtn);
+  action.appendChild(deleteBtn);
+
+  footer.appendChild(dueDate);
+  footer.appendChild(action);
+
+  article.appendChild(cardBody);
+  article.appendChild(footer);
+
+
+  return article;
+
 }
+
+
+
+
 
 function renderTasks() {
   const savedTasks = JSON.parse(localStorage.getItem(storage_key)) || [];
@@ -48,9 +100,11 @@ function renderTasks() {
     const container = document.getElementById(listKey);
     const filteredTasks = savedTasks.filter((task) => task.list === listKey);
     const isDone = listKey === "done";
-    container.innerHTML = filteredTasks
-      .map((task) => createCard(task, isDone))
-      .join("");
+
+    container.textContent = "";
+    filteredTasks.forEach((task) => {
+      container.appendChild(createCard(task, isDone));
+    });
   });
 }
 
@@ -102,7 +156,7 @@ let selectedPriority = 'Low';
 
 const dateInput = document.getElementById('taskDuedate');
   const today = new Date();
-  
+ 
   
   const year = today.getFullYear();
   const month = String(today.getMonth() + 1).padStart(2, '0');
