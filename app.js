@@ -44,7 +44,7 @@ function createCard(task, isDone=false){
   top.appendChild(badge);
 
   const desc = document.createElement("p");
-  desc.className = task.desc;
+  desc.className = "task-desc";
   desc.textContent = task.notes;
 
   cardBody.appendChild(top);
